@@ -109,4 +109,4 @@ Real screens beat drawn ones. For a real screenshot: `kit.windowed(g, …, (w, h
 
 ## Speed
 
-Drawing is slowest with 3D scenes and high `blur`. While working, use `sheet` and `frames`. A heavy background may use `cell: 2`. Computers without a graphics card work too, only slower.
+Drawing is slowest with 3D scenes and high `blur`. While working, use `sheet` and `frames`. A heavy background may use `cell: 2`. Without a graphics card the engine switches to a light mode by itself: backgrounds at half size, text and drawings at full size. `--detail light` asks for it anywhere, which is handy for a quick look; `--detail full` turns it off.

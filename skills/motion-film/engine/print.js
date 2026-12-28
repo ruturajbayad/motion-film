@@ -74,9 +74,11 @@ const screen = () => { const s = new Uint8Array(64); for (let y = 0; y < 8; y++)
 export const rgb = (hex) => { const v = parseInt(hex.slice(1), 16); return [v >> 16, (v >> 8) & 255, v & 255].map((c) => c / 255); };
 
 export const lookOf = (shot) => shot.scene?.look ?? 'clean';
-export function printer(W, H) {
+export function printer(W, H, asked) {
   const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
   if (!gl) throw Error('This browser has no WebGL 2. Run "node scripts/film.mjs setup" for help.');
+  // no graphics card: the processor does the work. Then clean scenes are drawn at half size, once a pixel, and smoothly enlarged
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), slow = /swiftshader|llvmpipe|software|basic render/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)), light = asked === 'light' || (slow && asked !== 'full');
   const half = W >= H ? [W / H / 2, 0.5] : [0.36, (0.36 * H) / W], made = new Map();
   const texture = (unit) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
   texture(0); texture(1); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 8, 8, 0, gl.RED, gl.UNSIGNED_BYTE, screen());
@@ -87,15 +89,15 @@ export function printer(W, H) {
     gl.attachShader(p, stage(gl.FRAGMENT_SHADER, HELPERS + (/float\s+solid\s*\(/.test(code) ? SOLID : '') + '\n//@scene\n' + code + (look === 'print' ? PRINT : CLEAN))); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(`Shot "${name}": ` + gl.getProgramInfoLog(p));
     const at = {}; return { p, u: (n) => (at[n] ??= gl.getUniformLocation(p, n)) }; };
   const layer = document.createElement('canvas'), pen = layer.getContext('2d');
-  return { canvas, layer, half,
+  return { canvas, layer, half, light,
     warm(shot) { made.set(shot, compile(shot.scene?.code ?? 'vec3 scene(vec2 p){return vec3(0.);}', shot.name, lookOf(shot))); },
     print(shot, t, k, info) {
-      const s = shot.scene ?? {}, dots = lookOf(shot) === 'print', cell = Math.max(1, Math.round(((s.cell ?? (dots ? 4 : 1)) * Math.min(W, H)) / 1080)), w = Math.ceil(W / cell), h = Math.ceil(H / cell), { p, u } = made.get(shot);
+      const s = shot.scene ?? {}, dots = lookOf(shot) === 'print', cell = Math.max(light && !dots ? 2 : 1, Math.round(((s.cell ?? (dots ? 4 : 1)) * Math.min(W, H)) / 1080)), w = Math.ceil(W / cell), h = Math.ceil(H / cell), { p, u } = made.get(shot);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
       if (layer.width !== w || layer.height !== h) { layer.width = w; layer.height = h; } pen.reset();
       if (shot.paint) { pen.save(); shot.paint(pen, { ...info, w, h, cell }); pen.restore(); }
       gl.activeTexture(gl.TEXTURE0); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, layer);
       gl.useProgram(p); gl.uniform2f(u('R'), w, h); gl.uniform2f(u('H'), ...half); gl.uniform1f(u('T'), t); gl.uniform1f(u('K'), k); const d = s.drive?.(t, k) ?? {}; for (const n of 'ABCD') gl.uniform1f(u(n), d[n] ?? 0);
-      const inks = s.inks ?? ['#000000', '#ffffff']; gl.uniform1i(u('INKS'), Math.min(8, inks.length)); gl.uniform1f(u('GRAIN'), dots ? s.grain ?? 0.5 : s.quick ? -1 : s.grain ?? 0); gl.uniform3fv(u('INK[0]'), inks.slice(0, 8).flatMap(rgb)); gl.uniform1i(u('LAYER'), 0); gl.uniform1i(u('SCREEN'), 1);
+      const inks = s.inks ?? ['#000000', '#ffffff']; gl.uniform1i(u('INKS'), Math.min(8, inks.length)); gl.uniform1f(u('GRAIN'), dots ? s.grain ?? 0.5 : s.quick || light ? -1 : s.grain ?? 0); gl.uniform3fv(u('INK[0]'), inks.slice(0, 8).flatMap(rgb)); gl.uniform1i(u('LAYER'), 0); gl.uniform1i(u('SCREEN'), 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3); return { canvas, cell, dots }; } };
 }

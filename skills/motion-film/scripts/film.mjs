@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { pathToFileURL } from 'node:url'; import { parseArgs } from 'node:util';
 import { HOME, stop, ffmpeg, ffmpegPath, ffmpegPipe, floats, browser, serve } from './lib/tools.mjs';
 
-let given; try { given = parseArgs({ allowPositionals: true, options: { style: { type: 'string' }, shape: { type: 'string' }, out: { type: 'string' }, crf: { type: 'string' } } }); } catch (e) { stop(e.message); }
+let given; try { given = parseArgs({ allowPositionals: true, options: { style: { type: 'string' }, shape: { type: 'string' }, out: { type: 'string' }, crf: { type: 'string' }, detail: { type: 'string' } } }); } catch (e) { stop(e.message); }
 const [cmd, ...words] = given.positionals, flags = given.values;
 const HELP = `motion-film
 
@@ -18,10 +18,12 @@ const HELP = `motion-film
   check  <dir>                   test picture, words and sound
   render <dir>                   the finished video with sound   -> out/film.mp4
 
-  --shape wide|tall|square       for sheet, frames, check and render`;
-const dirOf = () => { const d = path.resolve(words[0] ?? '.'); if (!fs.existsSync(path.join(d, 'film.js'))) stop(`There is no film.js in ${d}. Start one with: film.mjs new <dir> --style glimpse`); fs.mkdirSync(path.join(d, 'out'), { recursive: true }); return d; }, shape = flags.shape ?? 'wide', tag = shape === 'wide' ? '' : '-' + shape; if (!['wide', 'tall', 'square'].includes(shape)) stop('--shape is wide, tall or square.');
+  --shape wide|tall|square       for sheet, frames, check and render
+  --detail light|full            light draws backgrounds at half size: much faster. It is chosen
+                                 by itself on a computer without a graphics card`;
+const dirOf = () => { const d = path.resolve(words[0] ?? '.'); if (!fs.existsSync(path.join(d, 'film.js'))) stop(`There is no film.js in ${d}. Start one with: film.mjs new <dir> --style glimpse`); fs.mkdirSync(path.join(d, 'out'), { recursive: true }); return d; }, shape = flags.shape ?? 'wide', tag = shape === 'wide' ? '' : '-' + shape; if (!['wide', 'tall', 'square'].includes(shape)) stop('--shape is wide, tall or square.'); if (flags.detail && !['light', 'full'].includes(flags.detail)) stop('--detail is light or full.');
 
-async function open(dir) { const site = await serve(dir), b = await browser(), page = async () => { const p = await b.newPage({ viewport: { width: 640, height: 360 } }); p.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && console.error('  browser: ' + m.text())); await p.goto(`${site.url}?shape=${shape}`); await p.waitForFunction('window.film || window.broken', null, { timeout: 120000 }); const bad = await p.evaluate('window.broken'); if (bad) { await b.close(); stop(bad); } return p; }; return { b, page, close: async () => { await b.close(); site.close(); } }; }
+async function open(dir) { const site = await serve(dir), b = await browser(), page = async () => { const p = await b.newPage({ viewport: { width: 640, height: 360 } }); p.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && console.error('  browser: ' + m.text())); await p.goto(`${site.url}?shape=${shape}&detail=${flags.detail ?? ''}`); await p.waitForFunction('window.film || window.broken', null, { timeout: 120000 }); const bad = await p.evaluate('window.broken'); if (bad) { await b.close(); stop(bad); } return p; }; return { b, page, close: async () => { await b.close(); site.close(); } }; }
 const png = async (p, f) => Buffer.from(await p.evaluate((f) => window.film.png(f), f), 'base64');
 
 async function score(dir, facts) { const f = path.join(dir, 'score.js'); if (!fs.existsSync(f)) return null; const { Band, master, SR } = await import('./lib/band.mjs'), band = new Band(facts, dir); await (await import(pathToFileURL(f).href + '?' + Date.now())).default(band, facts); const wav = path.join(dir, 'out/score.wav'), got = master(band.mix(), wav, facts.loudness ?? -15); return { band, wav, got, SR }; }
@@ -36,6 +38,7 @@ const run = {
   async frames() { const d = dirOf(), o = await open(d), p = await o.page(), F = await p.evaluate('window.film.facts'); for (const t of String(words[1] ?? '0').split(',')) { const f = path.join(d, `out/frame${tag}-${(+t).toFixed(2)}.png`); fs.writeFileSync(f, await png(p, Math.round(+t * F.fps))); console.log(f); } await o.close(); },
   async score() { const d = dirOf(), o = await open(d), p = await o.page(), F = await p.evaluate('window.film.facts'); await o.close(); const s = await score(d, F); if (!s) stop('This film has no score.js, so it is silent.'); console.log(`${s.wav}\nloudness ${s.got.lufs} LUFS, peak ${s.got.peak} dB, instruments: ${[...s.band.used].join(', ')}`); },
   async render() { const d = dirOf(), o = await open(d), first = await o.page(), F = await first.evaluate('window.film.facts'), t0 = Date.now(), sound = await score(d, F), out = path.join(d, `out/film${tag}.mp4`), many = Math.max(1, Math.min(6, Math.floor(os.availableParallelism() / 2))), pages = [first, ...(await Promise.all(Array.from({ length: many - 1 }, o.page)))];
+    if (F.light) console.log('  Light mode: backgrounds are drawn at half size, text and drawings at full size. For everything at full size add --detail full.');
     // colours are labelled as BT.709, so players show them as they were drawn; the file carries no title or maker
     const look = 'scale=out_range=tv:out_color_matrix=bt709,setparams=colorspace=bt709:color_trc=bt709:color_primaries=bt709,format=yuv420p', args = ['-r', F.fps, '-f', 'image2pipe', '-c:v', 'png', '-i', 'pipe:0']; if (sound) args.push('-i', sound.wav, '-b:a', '256k', '-c:a', 'aac'); args.push('-vf', look, '-crf', flags.crf ?? 18, '-c:v', 'libx264', '-t', F.frames / F.fps, '-movflags', '+faststart', '-map_metadata', '-1', '-y', out);
     const writer = ffmpegPipe(args.map(String)), closed = new Promise((ok, no) => writer.once('close', (code) => (code ? no(Error('ffmpeg could not write the video')) : ok()))); writer.stdin.on('error', () => {}); closed.catch(() => {});

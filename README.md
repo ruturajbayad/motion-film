@@ -93,7 +93,7 @@ You do. You may use them for anything, also to earn money, without asking or pay
 ## Good to know
 
 - It runs on computers, not on phones.
-- Without a graphics card it works too, but slower.
+- Without a graphics card it works too. It then draws backgrounds at half size to stay quick (`--detail full` turns that off). Films with 3D scenes can still take several minutes.
 - An agent cannot hear. It measures the sound, but listen once before you post.
 
 ## Licence
