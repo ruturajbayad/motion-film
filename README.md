@@ -4,9 +4,11 @@
 
 Tell it what your video is about, or give it a video you like, and it makes a new one in that spirit, with real instruments.
 
-![Moments from the eight built-in styles](docs/styles.jpg)
+![Moments and transitions from the built-in styles](docs/moments.gif)
 
-<!-- SAMPLES -->
+**Watch them with sound:** [product](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/product.mp4) · [silk](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/silk.mp4) · [photos](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/photos.mp4) · [numbers](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/numbers.mp4) · [words](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/words.mp4) · [loop](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/loop.mp4) · [glimpse](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/glimpse.mp4) · [groove](https://github.com/ruturajbayad/motion-film/releases/download/v1.0.0/groove.mp4)
+
+These are the untouched examples that come with the skill.
 
 - **Every picture is drawn by code.** No image or video generator.
 - **Every note is a real instrument,** recorded by people. No music generator.
@@ -49,6 +51,8 @@ Just ask:
 | `loop` | one scene that never ends | clean |
 | `glimpse` | a mystery teaser that hides its subject | print |
 | `groove` | a cheerful launch, cut on the beat | print |
+
+![One moment from each style](docs/styles.jpg)
 
 They are worked examples to start from, not templates to fill in. The lessons behind them come from films that were made, measured and corrected by hand; no model was trained on anybody's videos.
 

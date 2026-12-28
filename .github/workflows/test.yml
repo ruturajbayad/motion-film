@@ -3,7 +3,7 @@ on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
   film:
-    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest, macos-latest] } }
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-latest, macos-latest], styles: [glimpse groove words numbers, product photos silk loop] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     defaults: { run: { working-directory: skills/motion-film, shell: bash } }
@@ -14,4 +14,4 @@ jobs:
       - run: npm ci
       - run: npx playwright-core install chromium
       - run: node scripts/film.mjs setup
-      - run: node test/quick.mjs
+      - run: node test/quick.mjs ${{ matrix.styles }}
