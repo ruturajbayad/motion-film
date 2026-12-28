@@ -79,9 +79,10 @@ Canvas 2D at full size, in pixels. `info` has `t, k, W, H, unit, tall, images, c
 | `windowed(g, x, y, w, h, { title }, (w, h) => …)` | an app window; draw inside from 0,0 |
 | `phone(g, x, y, w, {}, (w, h) => …)` | a phone |
 | `photo(g, img, x, y, w, h, { r, zoom, panX, panY })` | a picture that fills a box, with a slow camera |
+| `place(g, img, x, y, w, h)` | a picture or logo as it is. Use this instead of `g.drawImage`, which can shimmer when it shrinks a picture |
 | `pointer(g, x, y, size, press)` | a mouse pointer; `press` 0 to 1 plays a click |
 | `write(g, text, x, y, px, { font, color, align, a, room })` | small text inside a drawing |
-| `tally(g, count(n), x, y, px, { color, align })` | a running number that does not shiver |
+| `tally(g, count(n), x, y, px, { color, align })` | a running number that does not shiver. Give that shot `blur: 0`, or the digits smear into each other |
 | `bars`, `graph`, `ring` | charts that build themselves |
 | `morph(g, x, y, r, 'circle', 'star', q)` | one shape becoming another: circle, square, diamond, triangle, hexagon, star, flower, drop, or your own function of the angle |
 
