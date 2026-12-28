@@ -1,0 +1,8 @@
+// Warm and a little homesick. G major, harp and piano, strings that grow until the last photo.
+export default (band, film) => {
+  band.room(1, 0.7); const at = (n) => band.at(n), b = band.beat(1), last = at('close') + 0.55, end = band.end, chords = [['G2', 'D3', 'B3', 'D4', 'G4'], ['E2', 'B2', 'G3', 'D4', 'G4'], ['C2', 'G2', 'E3', 'D4', 'G4'], ['D2', 'A2', 'F#3', 'D4', 'A4']];
+  for (let i = 0, t = 0; t < last - 0.3; i++, t += b * 4) { const c = chords[i % 4], stop = Math.min(last, t + b * 4), g = 0.05 + 0.025 * Math.min(3, i); [0, 1, 2, 3, 4, 3, 2, 1].forEach((j, n) => { const w = t + n * b * 0.5; if (w < last - 0.2) band.play('harp', c[j], w, { gain: n ? 0.13 : 0.17, soft: 3600, len: 1.8, pan: n % 2 ? 0.2 : -0.2, loose: 0.008 }); }); band.play('piano', c[0], t, { gain: 0.24, soft: 1200, len: 3 }).hold('cello', c[1], t, stop + 0.4, { gain: g, soft: 1900, rise: 0.6, fall: 0.5 }).hold('violin', c[2], t, stop + 0.4, { gain: g * 0.8, soft: 2500, rise: 0.7, fall: 0.5 }); }
+  band.tune('piano', 'D5 . B4 . | A4 G4 . . | . . D5 E5 | D5 . . B4 | A4 . . .', b * 2, last - 0.2, { step: 1, gain: 0.15, soft: 2600, len: 2.2, room: 0.9 });
+  for (const s of film.shots) if (s.enter) band.sweep(s.from + s.enter.takes * 0.5, { gain: 0.15, up: 0.45, down: 0.5, tone: 650, pan: 0.6 });
+  band.chord('piano', ['G1', 'G2', 'D3', 'B3', 'G4', 'D5'], last, { gain: 0.2, soft: 2400, len: 3.4 }).chord('harp', ['G3', 'B3', 'D4', 'G4', 'B4', 'D5'], last, { gain: 0.11, roll: 0.07, len: 3, room: 0.9 }); for (const [i, n] of [['cello', 'G2'], ['cello', 'D3'], ['violin', 'B3'], ['violin', 'G4']]) band.hold(i, n, last - 0.1, end - 0.1, { gain: 0.1, soft: 2300, rise: 0.5, fall: 1.4 }); band.play('piano', 'B5', last + b * 2, { gain: 0.09, soft: 2600, room: 1 });
+};

@@ -1,0 +1,19 @@
+// WORDS: the sentence is the film. Each part arrives in its own way, and the background acts out what it says.
+// Example subject: a made-up notebook called Plain. One thought a shot, never more than four words on screen.
+export default {
+  title: 'Words', size: [1920, 1080], fps: 60, bpm: 96,
+  shots: [
+    { name: 'noise', beats: 3, scene: { drive: (t, k) => ({ A: k }), code: `
+      // far too much: paper scraps piling in
+      vec3 scene(vec2 p) { vec3 c = vec3(.07, .07, .08); for (int i = 0; i < 46; i++) { float f = float(i), in_ = ramp(0., .16, T - f * .022); if (in_ <= 0.) continue; vec2 o = vec2((rnd(f + 1.) - .5) * 1.95, (rnd(f + 60.) - .5) * 1.1), q = turn((rnd(f + 9.) - .5) * 2.4 + (1. - in_) * 2.) * (p - o * mix(1.9, 1., in_)); vec2 s = vec2(.09 + .1 * rnd(f + 5.), .06 + .07 * rnd(f + 7.)); float d = slab(q, s, .004); vec3 k = i % 5 == 0 ? vec3(.91, .26, .18) : i % 5 == 1 ? vec3(.95, .71, .2) : i % 5 == 2 ? vec3(.18, .43, .87) : vec3(.96, .94, .9); if (abs(fract(q.y * 38.) - .5) < .16 && abs(q.x) < s.x * (.55 + .3 * rnd(floor(q.y * 38.) + f)) && abs(q.y) < s.y * .75) k *= .35; c = mix(c, c * .4, ramp(.03, .0, slab(q - vec2(.008, -.012), s, .004)) * in_); c = mix(c, k, fill(d) * in_); } float hush = ramp(.12, .16, abs(p.y)); return mix(vec3(.07, .07, .08), c, max(hush, step(T, .5))); }` }, words: [{ say: 'Too many notes.', at: 0.5, y: 0.5, size: 0.24, font: 'sans', enter: 'type', step: 0.03 }] },
+    { name: 'breath', beats: 3, scene: { code: `
+      vec3 scene(vec2 p) { float w = exp(-T * 5.) ; float fold = clouds(p * 1.6 + vec2(3., T * .12)); return mix(vec3(.97, .95, .9), vec3(.85, .8, .72), ramp(.35, .75, fold) * .6 + w * .5); }` }, words: [{ say: 'Breathe.', at: 0.2, y: 0.5, size: 0.42, enter: 'focus', takes: 0.7, step: 0.03, color: '#17161a' }] },
+    { name: 'one', beats: 3, scene: { drive: (t) => ({ A: 1 - (1 - Math.min(1, t / 0.7)) ** 4 }), code: `
+      // one thing, in all that space
+      vec3 scene(vec2 p) { float y = .02 + .75 * (1. - A), r = length(p - vec2(.52, y)); vec3 c = mix(vec3(.06, .25, .24), vec3(.1, .44, .4), ramp(.9, .0, r)); float fl = -.23; if (p.y < fl) { c *= .72; c += vec3(.5, .4, .1) * ramp(.3, .0, abs(p.x - .52)) * ramp(.3, .0, fl - p.y) * A; c *= mix(.45, 1., ramp(.05, .2, length((p - vec2(.52, fl - .03)) * vec2(1., 5.)) - .1 * A)); } vec3 n = vec3(p - vec2(.52, y), 0.) / .22; n.z = sqrt(max(0., 1. - dot(n.xy, n.xy))); float lit = max(0., dot(n, normalize(vec3(-.6, .7, .6)))); return mix(c, vec3(.97, .79, .28) * (.4 + .75 * lit) + ramp(.93, .99, lit) * .5, ramp(.222, .216, r)); }` }, words: [{ say: 'One page.', at: 0.18, x: 0.07, align: 'left', y: 0.42, size: 0.25, enter: 'drop' }, { say: 'One thought.', at: 0.75, step: 0.02, x: 0.07, align: 'left', y: 0.64, size: 0.25, enter: 'rise' }] },
+    { name: 'line', beats: 3, scene: { drive: (t) => ({ A: Math.min(1, t / 1.3) }), code: `
+      // a pen draws one line under it
+      vec3 scene(vec2 p) { float f = clouds(p * 1.5 + T * .15); vec3 c = mix(vec3(.93, .29, .2), vec3(.8, .2, .12), ramp(.3, .8, f)); float e = A * A * (3. - 2. * A), x = mix(-.62, .62, e), y = -.2 + .022 * sin(p.x * 7. + 1.) + .008 * sin(p.x * 23.); float w = .009 + .006 * noise(vec2(p.x * 9., 2.)); if (p.x > -.62 && p.x < x) c = mix(c, vec3(1., .92, .85), fill(abs(p.y - y) - w)); return c; }` }, words: [{ say: 'Then write it down.', at: 0.1, y: 0.47, size: 0.26, step: 0.035, enter: 'rise', room: 0.8 }] },
+    { name: 'name', beats: 4, scene: { code: `vec3 scene(vec2 p) { return mix(vec3(.1, .1, .12), vec3(.05, .05, .06), ramp(.0, .9, length(p))); }` }, words: [{ say: 'Plain', at: 0.05, y: 0.46, size: 0.44, enter: 'spread', color: '#f4efe4', stay: true }, { say: 'a notebook with nothing in it', at: 0.6, step: 0.012, y: 0.75, size: 0.065, font: 'sans', color: '#cfc3ad', stay: true }] },
+  ],
+};

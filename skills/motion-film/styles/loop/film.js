@@ -1,0 +1,19 @@
+// LOOP: one object, lovingly made, that never stops. The last frame leads straight into the first.
+// The rule: everything that moves completes whole turns in the length of the film. S is one full turn.
+const S = 8, turn = (t, n = 1) => (t / S) * n * Math.PI * 2;
+export default {
+  title: 'Loop', size: [1920, 1080], fps: 60, bpm: 60, loop: true,
+  shots: [
+    { name: 'planet', seconds: S, scene: { drive: (t) => ({ A: turn(t), B: Math.sin(turn(t)), C: Math.sin(turn(t, 2)), D: Math.cos(turn(t)) }), code: `
+      // A is the angle of the whole turn; B, C and D are waves that fit into it
+      float mat; mat2 spin; vec3 onto(vec3 q, float lon, float lat) { q.xy = turn(lon) * q.xy; q.yz = turn(lat) * q.yz; q.y -= 1.; return q; }
+      float solid(vec3 p) { p.xy = spin * p.xy; float land = .035 * sin(p.x * 5. + 1.) * sin(p.y * 4.) * sin(p.z * 5. + 2.), ground = (length(p) - 1. - land) * .8, best = ground; mat = 1.;
+        vec3 h = onto(p, .0, .12); float house = brick(h - vec3(0, .12, 0), vec3(.13, .13, .11), .01); vec3 r = h - vec3(0, .3, 0); float roof = max(brick(r, vec3(.19, .1, .15), .0), (abs(r.x) * .75 + r.y - .06) * .8); float pipe = brick(h - vec3(.08, .34, 0), vec3(.022, .07, .022), .004); if (house < best) { best = house; mat = 2.; } if (min(roof, pipe) < best) { best = min(roof, pipe); mat = 3.; }
+        for (int i = 0; i < 9; i++) { float f = float(i), a = .62 + f * .58 + .2 * rnd(f + 4.), s = .75 + .5 * rnd(f + 11.); vec3 q = onto(p, a, .5 * (rnd(f + 30.) - .4)) / s; float trunk = drum(q - vec3(0, .06, 0), .022, .08, .005), leaf = i % 3 == 0 ? ball(q - vec3(0, .25, 0), .13) : max(length(q.xz) * .87 + (q.y - .42) * .5, -(q.y - .1)); if (leaf * s * .8 < best) { best = leaf * s * .8; mat = i % 3 == 0 ? 5. : 4.; } if (trunk * s < best) { best = trunk * s; mat = 6.; } }
+        return best; }
+      vec3 scene(vec2 p) { spin = turn(A); vec3 c = mix(vec3(.17, .2, .45), vec3(.04, .06, .19), ramp(-.1, .8, length(p - vec2(-.3, .1)))); for (int l = 0; l < 2; l++) { vec2 g = p * (l == 0 ? 19. : 31.), i = floor(g), o = vec2(rnd(i + 3.), rnd(i + 8.)) - .5; float tw = .6 + .4 * sin(A * floor(1. + 4. * rnd(i + 5.)) + rnd(i) * 6.28); c += step(.86, rnd(i)) * ramp(.12, .05, length(fract(g) - .5 - o * .6)) * tw * vec3(.95, .93, .8); }
+        vec2 m = p - vec2(.63 + .0 * B, .29); c = mix(c, vec3(1., .83, .45), ramp(.075, .07, length(m)) * ramp(.062, .068, length(m - vec2(.032, .018))));
+        vec3 eye = vec3(0, .35, 4.6), ray = lens(p, eye, vec3(0, .05, 0), 1.75); float t = march(eye, ray, 9.), halo = length(p - vec2(0., -.02)); c += vec3(.3, .36, .7) * exp(-max(halo - .39, 0.) * 9.) * .5; if (t > 0.) { vec3 q = eye + ray * t; solid(q); float k = mat; vec3 n = normal(q), L = normalize(vec3(-.75, .75, .65)); float lit = max(dot(n, L), 0.) * (.25 + .75 * shade(q + n * .006, L, 2.)); vec3 b = k < 1.5 ? mix(vec3(.3, .68, .46), vec3(.58, .86, .58), noise((spin * q.xy) * 5. + q.z * 3.)) : k < 2.5 ? vec3(.96, .94, .82) : k < 3.5 ? vec3(1., .5, .33) : k < 4.5 ? vec3(.16, .5, .38) : k < 5.5 ? vec3(1., .58, .4) : vec3(.3, .2, .3); if (k > 1.5 && k < 2.5) { vec3 h = q; h.xy = spin * h.xy; h = onto(h, 0., .12); if (h.z > .1 && (abs(abs(h.x) - .065) < .03 && abs(h.y - .15) < .032)) b = vec3(1.8, 1.4, .6); } c = b * (vec3(.36, .4, .66) + vec3(1., .94, .82) * lit) * (.45 + .55 * crease(q, n)) + vec3(.35, .42, .8) * pow(1. - max(dot(n, -ray), 0.), 3.) * .5; }
+        for (int i = 0; i < 3; i++) { float f = float(i), a = -A + f * 2.1; vec3 w = vec3(sin(a) * 1.45, .32 + .28 * f - .25, cos(a) * 1.45); float depth = dot(w - eye, normalize(-eye)); vec2 at2 = w.xy * 1.75 / depth * .98 - vec2(0., .02); vec2 z = (p - at2) * (depth / 4.6); float puff = min(min(length(z) - .05, length(z - vec2(.06, -.012)) - .035), length(z + vec2(.06, .014)) - .032); puff = max(puff, -z.y - .03); if (t < 0. || depth < t) c = mix(c, mix(vec3(.7, .72, .92), vec3(1., .98, .9), ramp(-.03, .04, z.y)), fill(puff)); } return c; }` } },
+  ],
+};

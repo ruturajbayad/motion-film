@@ -1,0 +1,12 @@
+{
+  "name": "motion-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Short, professional motion videos from code, with real recorded instruments.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "setup": "node scripts/film.mjs setup" },
+  "dependencies": { "playwright-core": "^1.50.0" },
+  "optionalDependencies": { "ffmpeg-static": "^5.2.0" }
+}

@@ -1,0 +1,731 @@
+{
+ "piano": [
+  {
+   "file": "piano-1.opus",
+   "note": 29.05,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_004.wav"
+  },
+  {
+   "file": "piano-2.opus",
+   "note": 36.89,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_008.wav"
+  },
+  {
+   "file": "piano-3.opus",
+   "note": 44.89,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_012.wav"
+  },
+  {
+   "file": "piano-4.opus",
+   "note": 48.99,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_014.wav"
+  },
+  {
+   "file": "piano-5.opus",
+   "note": 57.05,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_018.wav"
+  },
+  {
+   "file": "piano-6.opus",
+   "note": 61.03,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_020.wav"
+  },
+  {
+   "file": "piano-7.opus",
+   "note": 69.03,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_024.wav"
+  },
+  {
+   "file": "piano-8.opus",
+   "note": 73.06,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_026.wav"
+  },
+  {
+   "file": "piano-9.opus",
+   "note": 77.11,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_028.wav"
+  },
+  {
+   "file": "piano-10.opus",
+   "note": 81.14,
+   "seconds": 7,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_030.wav"
+  },
+  {
+   "file": "piano-11.opus",
+   "note": 85,
+   "seconds": 6.6,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_032.wav"
+  },
+  {
+   "file": "piano-12.opus",
+   "note": 89.23,
+   "seconds": 4.92,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_034.wav"
+  },
+  {
+   "file": "piano-13.opus",
+   "note": 93,
+   "seconds": 4.93,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_036.wav"
+  },
+  {
+   "file": "piano-14.opus",
+   "note": 97,
+   "seconds": 3.46,
+   "origin": "Keys/Upright Piano/Player_dyn1_rr1_038.wav"
+  }
+ ],
+ "cello": [
+  {
+   "file": "cello-1.opus",
+   "note": 36.02,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav"
+  },
+  {
+   "file": "cello-2.opus",
+   "note": 40,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav"
+  },
+  {
+   "file": "cello-3.opus",
+   "note": 42.96,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav"
+  },
+  {
+   "file": "cello-4.opus",
+   "note": 47.03,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav"
+  },
+  {
+   "file": "cello-5.opus",
+   "note": 50.04,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav"
+  },
+  {
+   "file": "cello-6.opus",
+   "note": 53.03,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav"
+  },
+  {
+   "file": "cello-7.opus",
+   "note": 57,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav"
+  },
+  {
+   "file": "cello-8.opus",
+   "note": 60.03,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav"
+  },
+  {
+   "file": "cello-9.opus",
+   "note": 63.98,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav"
+  },
+  {
+   "file": "cello-10.opus",
+   "note": 67.02,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav"
+  },
+  {
+   "file": "cello-11.opus",
+   "note": 71.01,
+   "seconds": 6.34,
+   "origin": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav"
+  },
+  {
+   "file": "cello-12.opus",
+   "note": 74.02,
+   "seconds": 7,
+   "origin": "Strings/Cello Section/susvib/susvib_D4_v1_1.wav"
+  }
+ ],
+ "violin": [
+  {
+   "file": "violin-1.opus",
+   "note": 55.01,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav"
+  },
+  {
+   "file": "violin-2.opus",
+   "note": 59.01,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav"
+  },
+  {
+   "file": "violin-3.opus",
+   "note": 62.01,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav"
+  },
+  {
+   "file": "violin-4.opus",
+   "note": 66.03,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav"
+  },
+  {
+   "file": "violin-5.opus",
+   "note": 69.03,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav"
+  },
+  {
+   "file": "violin-6.opus",
+   "note": 72.02,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav"
+  },
+  {
+   "file": "violin-7.opus",
+   "note": 76.04,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav"
+  },
+  {
+   "file": "violin-8.opus",
+   "note": 79.08,
+   "seconds": 7,
+   "origin": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav"
+  }
+ ],
+ "bass": [
+  {
+   "file": "bass-1.opus",
+   "note": 28,
+   "seconds": 2.4,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav"
+  },
+  {
+   "file": "bass-2.opus",
+   "note": 31.02,
+   "seconds": 0.96,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr1.wav"
+  },
+  {
+   "file": "bass-3.opus",
+   "note": 34.03,
+   "seconds": 1.95,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav"
+  },
+  {
+   "file": "bass-4.opus",
+   "note": 36.07,
+   "seconds": 1.53,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav"
+  },
+  {
+   "file": "bass-5.opus",
+   "note": 40,
+   "seconds": 1.67,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav"
+  },
+  {
+   "file": "bass-6.opus",
+   "note": 42,
+   "seconds": 2.6,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav"
+  },
+  {
+   "file": "bass-7.opus",
+   "note": 45.18,
+   "seconds": 2.6,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav"
+  },
+  {
+   "file": "bass-8.opus",
+   "note": 49.03,
+   "seconds": 2.6,
+   "origin": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav"
+  }
+ ],
+ "bow": [
+  {
+   "file": "bow-1.opus",
+   "note": 30,
+   "seconds": 6,
+   "origin": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav"
+  },
+  {
+   "file": "bow-2.opus",
+   "note": 33.97,
+   "seconds": 6,
+   "origin": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav"
+  },
+  {
+   "file": "bow-3.opus",
+   "note": 37.99,
+   "seconds": 6,
+   "origin": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v1_rr1.wav"
+  },
+  {
+   "file": "bow-4.opus",
+   "note": 41.96,
+   "seconds": 6,
+   "origin": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v1_rr1.wav"
+  }
+ ],
+ "spic": [
+  {
+   "file": "spic-1.opus",
+   "note": 36.06,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_C1_v1_RR1.wav"
+  },
+  {
+   "file": "spic-2.opus",
+   "note": 40.03,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_E1_v1_RR1.wav"
+  },
+  {
+   "file": "spic-3.opus",
+   "note": 43.08,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_G1_v1_RR1.wav"
+  },
+  {
+   "file": "spic-4.opus",
+   "note": 47,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_B1_v1_RR1.wav"
+  },
+  {
+   "file": "spic-5.opus",
+   "note": 49.99,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_D2_v1_RR1.wav"
+  },
+  {
+   "file": "spic-6.opus",
+   "note": 53.1,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_F2_v1_RR1.wav"
+  },
+  {
+   "file": "spic-7.opus",
+   "note": 57.03,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_A2_v1_RR1.wav"
+  },
+  {
+   "file": "spic-8.opus",
+   "note": 60.01,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_C3_v1_RR1.wav"
+  },
+  {
+   "file": "spic-9.opus",
+   "note": 64.08,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_E3_v1_RR1.wav"
+  },
+  {
+   "file": "spic-10.opus",
+   "note": 66.97,
+   "seconds": 1,
+   "origin": "Strings/Cello Section/spic/spic_G3_v1_RR1.wav"
+  }
+ ],
+ "pizz": [
+  {
+   "file": "pizz-10.opus",
+   "note": 36.02,
+   "seconds": 1.4,
+   "origin": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav"
+  },
+  {
+   "file": "pizz-11.opus",
+   "note": 42.95,
+   "seconds": 1.4,
+   "origin": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav"
+  },
+  {
+   "file": "pizz-12.opus",
+   "note": 50.02,
+   "seconds": 1.4,
+   "origin": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav"
+  },
+  {
+   "file": "pizz-1.opus",
+   "note": 55.07,
+   "seconds": 1.4,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_G2_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-13.opus",
+   "note": 57.01,
+   "seconds": 1.4,
+   "origin": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR1.wav"
+  },
+  {
+   "file": "pizz-2.opus",
+   "note": 59.05,
+   "seconds": 0.71,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-3.opus",
+   "note": 62.03,
+   "seconds": 1.4,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-4.opus",
+   "note": 65.99,
+   "seconds": 1.12,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-5.opus",
+   "note": 69.01,
+   "seconds": 0.93,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-6.opus",
+   "note": 71.96,
+   "seconds": 0.6,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-7.opus",
+   "note": 75.86,
+   "seconds": 0.62,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-8.opus",
+   "note": 78.99,
+   "seconds": 0.84,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v1_rr1.wav"
+  },
+  {
+   "file": "pizz-9.opus",
+   "note": 82.86,
+   "seconds": 0.5,
+   "origin": "Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v1_rr1.wav"
+  }
+ ],
+ "harp": [
+  {
+   "file": "harp-1.opus",
+   "note": 37.95,
+   "seconds": 4.5,
+   "origin": "Strings/Harp/KSHarp_D2_mf.wav"
+  },
+  {
+   "file": "harp-2.opus",
+   "note": 44.96,
+   "seconds": 4.5,
+   "origin": "Strings/Harp/KSHarp_A2_mf.wav"
+  },
+  {
+   "file": "harp-3.opus",
+   "note": 54.93,
+   "seconds": 4.5,
+   "origin": "Strings/Harp/KSHarp_G3_mf.wav"
+  },
+  {
+   "file": "harp-4.opus",
+   "note": 61.88,
+   "seconds": 4.5,
+   "origin": "Strings/Harp/KSHarp_D4_mf.wav"
+  },
+  {
+   "file": "harp-5.opus",
+   "note": 68.91,
+   "seconds": 4.5,
+   "origin": "Strings/Harp/KSHarp_A4_mf.wav"
+  },
+  {
+   "file": "harp-6.opus",
+   "note": 75.91,
+   "seconds": 4.5,
+   "origin": "Strings/Harp/KSHarp_E5_mf.wav"
+  },
+  {
+   "file": "harp-7.opus",
+   "note": 82.98,
+   "seconds": 4.4,
+   "origin": "Strings/Harp/KSHarp_B5_mf.wav"
+  },
+  {
+   "file": "harp-8.opus",
+   "note": 88.98,
+   "seconds": 2.33,
+   "origin": "Strings/Harp/KSHarp_F6_mf.wav"
+  }
+ ],
+ "marimba": [
+  {
+   "file": "marimba-1.opus",
+   "note": 41.04,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav"
+  },
+  {
+   "file": "marimba-2.opus",
+   "note": 48.08,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav"
+  },
+  {
+   "file": "marimba-3.opus",
+   "note": 55.02,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav"
+  },
+  {
+   "file": "marimba-4.opus",
+   "note": 59.02,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav"
+  },
+  {
+   "file": "marimba-5.opus",
+   "note": 65,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav"
+  },
+  {
+   "file": "marimba-6.opus",
+   "note": 72.06,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav"
+  },
+  {
+   "file": "marimba-7.opus",
+   "note": 79.01,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav"
+  },
+  {
+   "file": "marimba-8.opus",
+   "note": 83.06,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_B4_loud_01.wav"
+  },
+  {
+   "file": "marimba-9.opus",
+   "note": 89.01,
+   "seconds": 2,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_F5_loud_01.wav"
+  },
+  {
+   "file": "marimba-10.opus",
+   "note": 96.09,
+   "seconds": 1.78,
+   "origin": "Percussion/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav"
+  }
+ ],
+ "boom": [
+  {
+   "file": "boom-1.opus",
+   "seconds": 3.33,
+   "origin": "Percussion/BDrumNewhit_v5_rr1_Sum.wav"
+  }
+ ],
+ "thud": [
+  {
+   "file": "thud-1.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/BDrumNewhit_v2_rr1_Sum.wav"
+  },
+  {
+   "file": "thud-2.opus",
+   "seconds": 1.2,
+   "origin": "VSCO 1 Percussion/drums/bass/bdrum_muted_mp_1.wav"
+  }
+ ],
+ "rumble": [
+  {
+   "file": "rumble-1.opus",
+   "seconds": 9,
+   "origin": "VSCO 1 Percussion/drums/bass/bdrum_roll_long1.wav"
+  }
+ ],
+ "snare": [
+  {
+   "file": "snare-1.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/Snare2-HitSN_v5_rr1_Sum.wav"
+  },
+  {
+   "file": "snare-2.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/Snare2-HitSN_v5_rr2_Sum.wav"
+  }
+ ],
+ "ghost": [
+  {
+   "file": "ghost-1.opus",
+   "seconds": 0.72,
+   "origin": "Percussion/Snare2-taps_v2_rr1_Sum.wav"
+  },
+  {
+   "file": "ghost-2.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/Snare2-taps_v2_rr2_Sum.wav"
+  }
+ ],
+ "rollup": [
+  {
+   "file": "rollup-1.opus",
+   "seconds": 6,
+   "origin": "Percussion/Snare2-rollSN_v1_rr1_Sum.wav"
+  }
+ ],
+ "log": [
+  {
+   "file": "log-1.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/LogDrumLo_MedM_v2_rr1_Sum.wav"
+  },
+  {
+   "file": "log-2.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/LogDrumHi_MedM_v2_rr1_Sum.wav"
+  }
+ ],
+ "claves": [
+  {
+   "file": "claves-1.opus",
+   "seconds": 1.09,
+   "origin": "Percussion/Claves1_Hit_v2_rr1_Sum.wav"
+  }
+ ],
+ "conga": [
+  {
+   "file": "conga-1.opus",
+   "seconds": 0.85,
+   "origin": "Percussion/Tumba-HitN_v2_rr1_Sum.wav"
+  },
+  {
+   "file": "conga-2.opus",
+   "seconds": 0.79,
+   "origin": "Percussion/Conga-HitN_v2_rr1_Sum.wav"
+  },
+  {
+   "file": "conga-3.opus",
+   "seconds": 0.8,
+   "origin": "Percussion/Quinto-HitN_v2_rr1_Sum.wav"
+  }
+ ],
+ "congatap": [
+  {
+   "file": "congatap-1.opus",
+   "seconds": 0.51,
+   "origin": "Percussion/Tumba-Tap1_v1_rr1_Sum.wav"
+  },
+  {
+   "file": "congatap-2.opus",
+   "seconds": 0.67,
+   "origin": "Percussion/Quinto-Tap1_v1_rr1_Sum.wav"
+  }
+ ],
+ "tamb": [
+  {
+   "file": "tamb-1.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/Tamb1-Hit_v1_rr1_Sum.wav"
+  },
+  {
+   "file": "tamb-2.opus",
+   "seconds": 1.2,
+   "origin": "Percussion/Tamb1-Hit_v1_rr2_Sum.wav"
+  }
+ ],
+ "shaker": [
+  {
+   "file": "shaker-1.opus",
+   "seconds": 0.18,
+   "origin": "VSCO 1 Percussion/varWood/Camo's Shaker/shake1.wav"
+  },
+  {
+   "file": "shaker-2.opus",
+   "seconds": 0.19,
+   "origin": "VSCO 1 Percussion/varWood/Camo's Shaker/shake2.wav"
+  },
+  {
+   "file": "shaker-3.opus",
+   "seconds": 0.25,
+   "origin": "VSCO 1 Percussion/varWood/Camo's Shaker/shake3.wav"
+  },
+  {
+   "file": "shaker-4.opus",
+   "seconds": 0.16,
+   "origin": "VSCO 1 Percussion/varWood/Camo's Shaker/shake4.wav"
+  }
+ ],
+ "maraca": [
+  {
+   "file": "maraca-1.opus",
+   "seconds": 0.52,
+   "origin": "VSCO 1 Percussion/varWood/maraca1.wav"
+  },
+  {
+   "file": "maraca-2.opus",
+   "seconds": 0.36,
+   "origin": "VSCO 1 Percussion/varWood/maraca2.wav"
+  }
+ ],
+ "click": [
+  {
+   "file": "click-1.opus",
+   "seconds": 0.4,
+   "origin": "VSCO 1 Percussion/varWood/wood_click_pp_1.wav"
+  },
+  {
+   "file": "click-2.opus",
+   "seconds": 0.37,
+   "origin": "VSCO 1 Percussion/varWood/wood_click_pp_2.wav"
+  },
+  {
+   "file": "click-3.opus",
+   "seconds": 0.49,
+   "origin": "VSCO 1 Percussion/varWood/wood_click_mp.wav"
+  }
+ ],
+ "gong": [
+  {
+   "file": "gong-1.opus",
+   "seconds": 7,
+   "origin": "Percussion/gongHit_p.wav"
+  }
+ ],
+ "cymbal": [
+  {
+   "file": "cymbal-1.opus",
+   "seconds": 5,
+   "origin": "Percussion/susCymb1-hit_pp_rr1.wav"
+  }
+ ],
+ "cowbell": [
+  {
+   "file": "cowbell-1.opus",
+   "seconds": 0.8,
+   "origin": "Percussion/Cowbell1_Hit_v1_rr1_Sum.wav"
+  }
+ ]
+}

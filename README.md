@@ -1,0 +1,97 @@
+# motion-film
+
+**A skill that lets your coding agent make short, professional videos: teasers, app demos, brand films, photo stories, animated numbers, moving text and loops.**
+
+Tell it what your video is about, or give it a video you like, and it makes a new one in that spirit, with real instruments.
+
+![Moments from the eight built-in styles](docs/styles.jpg)
+
+<!-- SAMPLES -->
+
+- **Every picture is drawn by code.** No image or video generator.
+- **Every note is a real instrument,** recorded by people. No music generator.
+- **Smooth when it should be, sharp when it should be:** nine transitions, camera moves, motion blur, hard cuts on the beat.
+- **Two looks:** clean full colour, or dots of ink.
+- **Works on Windows, Linux and Mac.** Wide, tall and square.
+- **It checks its own work:** can the text be read in time, does anything flash too fast, is the sound level right, does the loop close.
+
+## Install
+
+```
+npx skills add ruturajbayad/motion-film
+```
+
+Or copy the folder `skills/motion-film` into the place where your agent looks for skills (for Claude Code: `~/.claude/skills`).
+
+You need [Node 20 or newer](https://nodejs.org). The first time, the agent runs `npm install` in the skill's folder and checks the rest. If your computer has no Chrome, Edge or Chromium, or no ffmpeg, it tells you how to add them.
+
+## Use
+
+Just ask:
+
+> Make a 10 second teaser for my game. Don't show the name.
+
+> Make a video like `reference.mp4`, but about my bakery.
+
+> Turn these eight photos into a calm 15 second film for Instagram.
+
+> Animate our yearly numbers. They are in `results.csv`.
+
+## The eight styles
+
+| Style | What it is | Look |
+|---|---|---|
+| `product` | an app or website, with a pointer and a gliding camera | clean |
+| `silk` | slow light on beautiful material | clean |
+| `photos` | your own pictures as a moving story | clean |
+| `numbers` | figures and charts that build themselves | clean |
+| `words` | the sentence is the picture | clean |
+| `loop` | one scene that never ends | clean |
+| `glimpse` | a mystery teaser that hides its subject | print |
+| `groove` | a cheerful launch, cut on the beat | print |
+
+They are worked examples to start from, not templates to fill in. The lessons behind them come from films that were made, measured and corrected by hand; no model was trained on anybody's videos.
+
+## If you give it a reference video
+
+It measures pace, cuts, smooth changes, colours and how loud each part is, and uses that to decide how *your* film should feel. It does not reuse anything from the video. The pictures, words and music of a reference stay with the people who made them.
+
+## Without an agent
+
+```
+cd skills/motion-film && npm install
+node scripts/film.mjs new my-film --style silk
+node scripts/film.mjs render my-film
+```
+
+`node scripts/film.mjs` alone lists every command.
+
+## Credits
+
+**The sound of this project is the work of the people behind [VSCO 2: Community Edition](http://vis.versilstudios.net/vsco-community.html)**, a free orchestra given to everyone:
+
+- **Versilian Studios**, who made and published it
+- **Sam Gossner** and **Simon Dalzell (Ivy Audio)**, who recorded it
+- **Elan Hickler / Soundemote**, who cut the samples
+
+Their recordings are in the public domain (CC0) and live at [github.com/sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE). They kindly ask for a credit, and that nobody sells the samples themselves. If you make a film with this skill, please pass the credit on:
+
+> Instrument recordings: VSCO 2 Community Edition by Versilian Studios
+
+The typefaces are **Instrument Serif**, **Instrument Sans** and **Big Shoulders Display**, by their project authors, under the SIL Open Font License. Frames are drawn in a browser opened by **Playwright** (Microsoft), and videos are written by **FFmpeg**.
+
+The full list with licences is in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Who owns the films
+
+You do. You may use them for anything, also to earn money, without asking or paying. You are responsible for what you bring yourself: photos, logos, fonts, music and claims.
+
+## Good to know
+
+- It runs on computers, not on phones.
+- Without a graphics card it works too, but slower.
+- An agent cannot hear. It measures the sound, but listen once before you post.
+
+## Licence
+
+Code: [MIT](LICENSE). Sounds: CC0. Typefaces: SIL Open Font License.
