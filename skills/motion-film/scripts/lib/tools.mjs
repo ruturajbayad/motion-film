@@ -1,10 +1,14 @@
 // Finds what this computer already has: ffmpeg and a Chromium browser. Works the same on Windows, Linux and macOS.
-import { spawnSync, spawn } from 'node:child_process'; import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { spawnSync, spawn } from 'node:child_process'; import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 export const HOME = path.resolve(import.meta.dirname, '../..'); const need = createRequire(import.meta.url);
 export const stop = (msg) => { console.error('\n' + msg + '\n'); process.exit(1); };
 
 let found; export function ffmpegPath() { if (found) return found; const tries = [process.env.MOTION_FFMPEG, 'ffmpeg']; try { tries.push(need('ffmpeg-static')); } catch {} for (const t of tries) if (t && spawnSync(t, ['-version'], { stdio: 'ignore' }).status === 0) return (found = t); stop(`ffmpeg was not found. In ${HOME} run "npm install", or install ffmpeg and try again.`); }
-export const ffmpeg = (args, input) => { const r = spawnSync(ffmpegPath(), ['-hide_banner', '-nostdin', ...args].filter((a, i) => !(input && a === '-nostdin')), { input, maxBuffer: 2 ** 31 - 1 }); if (r.status !== 0) throw Error('ffmpeg: ' + (r.error?.message ?? r.stderr.toString().trim().split('\n').slice(-4).join('\n'))); return { out: r.stdout, log: r.stderr.toString() }; };
+// sound goes in through a file: on a Mac, much data through a pipe can leave both sides waiting for each other for ever
+export const ffmpeg = (args, input) => {
+  const dir = input && fs.mkdtempSync(path.join(os.tmpdir(), 'motion-sound-')), file = dir && path.join(dir, 'in.raw'); let r;
+  try { if (input) fs.writeFileSync(file, input); r = spawnSync(ffmpegPath(), ['-hide_banner', '-nostdin', ...args.map((a, i) => (file && a === '-' && args[i - 1] === '-i' ? file : a))], { maxBuffer: 2 ** 31 - 1 }); } finally { if (dir) fs.rmSync(dir, { recursive: true, force: true }); }
+  if (r.status !== 0) throw Error('ffmpeg: ' + (r.error?.message ?? r.stderr.toString().trim().split('\n').slice(-4).join('\n'))); return { out: r.stdout, log: r.stderr.toString() }; };
 export const ffmpegPipe = (args) => spawn(ffmpegPath(), ['-hide_banner', '-v', 'error', ...args], { stdio: ['pipe', 'ignore', 'inherit'] });
 export const floats = (b) => new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~3)));
 
