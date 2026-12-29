@@ -14,7 +14,7 @@ Times are seconds. `band.at('name')` is when that shot begins, `band.beat(n)` is
 
 | | |
 |---|---|
-| `play(inst, note, t, { gain, len, soft, pan, room, back })` | one note. `soft` takes off brightness above that many Hz. `back` plays it backwards, growing into `t` |
+| `play(inst, note, t, { gain, len, soft, pan, room, back, drive })` | one note. `soft` takes off brightness above that many Hz. `back` plays it backwards, growing into `t`. `drive` 1 to 6 thickens it like an amplifier: for a pop bass that is heard on a phone |
 | `chord(inst, notes, t, { roll, width, … })` | several; `roll` spreads them like a harp |
 | `hold(inst, note, from, to, { gain, soft, rise, fall })` | a long bowed note. `gain` and `soft` may be functions of time: that is a swell |
 | `tune(inst, 'C4 . E4 G4', from, to, { step })` | a line, one word a step, `.` is a rest. Repeats |
@@ -84,6 +84,7 @@ That is a net, not an arrangement. Write with room in the first place:
 | luxurious | D flat major, 72 | piano with a long echo, held strings, harp once |
 | cheerful | A major, 120 | pizz, marimba, walking bass, conga, shaker |
 | warm memory | G major, 84 | harp, piano tune, strings that grow |
+| hyped | E minor, 125 to 130 | thud on every beat, snare on 2 and 4, driven bass between the beats, piano chords off the beat, a short hook, one silence before the drop |
 | bright facts | C major, 110 | marimba, bass, light drum, clicks |
 
 ## Loudness

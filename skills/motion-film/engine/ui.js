@@ -78,6 +78,10 @@ const softened = new Map();
 export const ground = (g, W, H, o, t, k, images) => {
   const unit = Math.min(W, H);
   if (o.image) { let img = images[o.image]; if (!img) throw Error(`ground: there is no image called "${o.image}".`); if (o.look) img = crop(img, o.look); if (o.soft) { const name = o.image + o.soft + (o.look ?? ''); if (!softened.has(name)) { const c = Object.assign(document.createElement('canvas'), { width: 480, height: Math.round((480 * img.height) / img.width) }), d = c.getContext('2d', { willReadFrequently: true }); d.filter = `blur(${o.soft}px)`; d.drawImage(img, -o.soft * 2, -o.soft * 2, c.width + o.soft * 4, c.height + o.soft * 4); softened.set(name, c); } img = softened.get(name); } const s = Math.max(W / img.width, H / img.height) * mix(o.from ?? 1.12, o.to ?? 1.03, ease.out(k, 2)), w = img.width * s, h = img.height * s; place(g, img, (W - w) / 2 + ((o.panX ?? 0) * (w - W)) / 2, (H - h) / 2 + ((o.panY ?? 0) * (h - H)) / 2, w, h); }
+  else if (o.lights) {   // coloured lights behind frosted glass: they drift, and grow with pulse
+    g.fillStyle = o.base ?? '#0b0b0f'; g.fillRect(-W, -H, W * 3, H * 3);
+    o.lights.forEach(({ x, y, r = 0.8, color }, n) => { const px = (x + 0.07 * Math.sin(t * 0.9 + n * 2.1)) * W, py = (y + 0.08 * Math.cos(t * 0.7 + n * 1.7)) * H, rr = r * Math.max(W, H) * (1 + (o.pulse ?? 0) * (n % 2 ? 0.6 : 1)), c = g.createRadialGradient(px, py, 0, px, py, rr); for (let q = 0; q <= 8; q++) c.addColorStop(q / 8, fade(color, (0.5 + 0.5 * Math.cos((Math.PI * q) / 8)) ** 1.3)); g.fillStyle = c; g.fillRect(-W, -H, W * 3, H * 3); });
+  }
   else { const c = g.createLinearGradient(0, 0, W * 0.12, H); c.addColorStop(0, o.top ?? '#f3f2f5'); c.addColorStop(1, o.bottom ?? '#d5dcf0'); g.fillStyle = c; g.fillRect(-W, -H, W * 3, H * 3); g.fillStyle = c; g.fillRect(0, 0, W, H); }
   if (o.shade) { g.globalCompositeOperation = 'multiply'; g.fillStyle = o.shade; g.fillRect(-W, -H, W * 3, H * 3); g.globalCompositeOperation = 'source-over'; }
   if (o.veil) { g.fillStyle = o.veil; g.fillRect(-W, -H, W * 3, H * 3); }

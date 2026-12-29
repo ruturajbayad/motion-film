@@ -80,7 +80,7 @@ Canvas 2D at full size, in pixels. `info` has `t, k, W, H, unit, tall, images, c
 
 | | |
 |---|---|
-| `ground` | `{ top, bottom, dots, waves: [{ x, y, at }] }`, soft light with a living pattern; a wave runs through the dots. Or `{ image, from, to, veil, shade, soft }`, a picture that moves slowly |
+| `ground` | `{ top, bottom, dots, waves: [{ x, y, at }] }`, soft light with a living pattern; a wave runs through the dots. Or `{ base, lights: [{ x, y, r, color }], pulse }`, glowing colours that drift behind the words; let `pulse` jump with the beat. Or `{ image, from, to, veil, shade, soft }`, a picture that moves slowly |
 | `lens` | `{ from, takes, drift, leave }`, how the whole shot is seen, words included. Or a function of `t, k` |
 | `top(g, i)` | like `over`, but in front of the words: hands and pointers |
 | `cues` | `{ tap: [1.2], pop: [1.3] }`, moments for the score (`film.cues`) |
