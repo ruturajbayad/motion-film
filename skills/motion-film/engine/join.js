@@ -1,6 +1,6 @@
 // Smooth ways from one scene to the next. Both scenes keep moving while they change places.
 // A shot asks for one with  enter: { how: 'push', takes: 0.7, from: 'right' }. Without it, the shot starts on a plain cut.
-export const WAYS = ['fade', 'push', 'cover', 'wipe', 'iris', 'zoom', 'blur', 'liquid', 'spin'];
+export const WAYS = ['fade', 'push', 'cover', 'wipe', 'iris', 'zoom', 'blur', 'liquid', 'spin', 'pixels'];
 const FROM = { right: [1, 0], left: [-1, 0], top: [0, 1], bottom: [0, -1] };
 
 const CODE = `#version 300 es
@@ -22,7 +22,8 @@ void main() {
   else if (HOW == 5) { for (int i = 0; i < 24; i++) { float s = ((float(i) + grit) / 24. - .5) * .34 * mid; c += mix(old(AT + (u - AT) * exp(-Q * 1.5 + s)), new_(AT + (u - AT) * exp((1. - Q) * 1.1 + s)), smoothstep(.3, .7, Q)); } c /= 24.; }
   else if (HOW == 6) { float a = grit * 6.2832; for (int i = 0; i < 32; i++) { float r = sqrt((float(i) + .5) / 32.) * .055 * mid; vec2 o = vec2(cos(a), sin(a)) * r / wide; a += 2.39996; c += mix(old(u + o), new_(u + o), smoothstep(.25, .75, Q)); } c /= 32.; }
   else if (HOW == 7) { vec2 g = (u - .5) * wide * 2.1; float n = soft(g + 7.) * .8 + soft(g * 2.3 + 31.) * .2, along = dot(u - .5, WAY) + .5, gate = n * .55 + along * .95, line = gate - mix(1.6, -.1, Q), near = exp(-line * line * 60.); vec2 bend = vec2(soft(g + 11.) - .5, soft(g + 23.) - .5); c = mix(old(u + bend * .5 * Q * (.3 + near)), new_(u - bend * .5 * (1. - Q) * (.3 + near)), smoothstep(-.035, .035, line)) + near * mid * .05; }
-  else { for (int i = 0; i < 24; i++) { float s = ((float(i) + grit) / 24. - .5) * .5 * mid; vec2 a = vec2(cos(Q * 1.7 + s), sin(Q * 1.7 + s)), b = vec2(cos((Q - 1.) * 1.7 + s), sin((Q - 1.) * 1.7 + s)); vec2 o = vec2(a.x * p.x - a.y * p.y, a.y * p.x + a.x * p.y), n = vec2(b.x * p.x - b.y * p.y, b.y * p.x + b.x * p.y); c += mix(old(AT + o * (1. - .35 * mid) / wide), new_(AT + n * (1. - .35 * mid) / wide), smoothstep(.35, .65, Q)); } c /= 24.; }
+  else if (HOW == 8) { for (int i = 0; i < 24; i++) { float s = ((float(i) + grit) / 24. - .5) * .5 * mid; vec2 a = vec2(cos(Q * 1.7 + s), sin(Q * 1.7 + s)), b = vec2(cos((Q - 1.) * 1.7 + s), sin((Q - 1.) * 1.7 + s)); vec2 o = vec2(a.x * p.x - a.y * p.y, a.y * p.x + a.x * p.y), n = vec2(b.x * p.x - b.y * p.y, b.y * p.x + b.x * p.y); c += mix(old(AT + o * (1. - .35 * mid) / wide), new_(AT + n * (1. - .35 * mid) / wide), smoothstep(.35, .65, Q)); } c /= 24.; }
+  else { float side = min(SIZE.x, SIZE.y) / 27.; vec2 tile = floor(gl_FragCoord.xy / side), m = (tile + .5) * side / SIZE; float along = dot(m - .5, WAY) + .5, turn_ = (hash(tile) * .45 + (1. - along) * .55) * .86, age = (Q - turn_) / .14; c = age < 0. ? old(u) : age < 1. ? mix(old(m), new_(m), step(.35, age)) : new_(u); }   // block by block: each is one flat colour for a moment
   dot_ = vec4(sqrt(c) + (grit - .5) / 255., 1.);
 }`;
 

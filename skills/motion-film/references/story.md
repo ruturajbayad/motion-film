@@ -13,7 +13,7 @@
 ## Lengths
 
 - A picture is understood in about 0.25 s when it is simple and big, 0.6 s when it is detailed.
-- Text needs about 0.3 s plus 0.09 s for each word after it has arrived. `check` measures this.
+- Text needs about 0.2 s plus 0.14 s for each word after it has arrived. `check` measures this.
 - A smooth transition takes 0.6 to 0.9 s in a lively film, 1.1 to 1.6 s in a slow one. Faster than 0.4 s, use a cut.
 - Speed is felt as change. Four quick shots after a long one feel faster than twelve quick ones.
 
@@ -32,6 +32,7 @@ Cut when energy matters or when two shots share a beat. Use a transition when tw
 | `zoom` | going inside |
 | `liquid` | one material becomes another |
 | `spin` | playful; once a film at most |
+| `pixels` | the picture falls into blocks and builds the next one; made for the print look |
 
 Continue the movement: if the camera drifts left, push from the right.
 

@@ -70,6 +70,25 @@ Canvas 2D at full size, in pixels. `info` has `t, k, W, H, unit, tall, images, c
 
 `ease.out(q, power)`, `ease.in`, `ease.both`, `ease.spring(q)`: `q` runs from 0 to 1.
 
+## Living sentences
+
+`{ flow: 'Tap your Mac.', at: -0.1, every: 0.2, size: 0.1, color, accent }` in `words`: words arrive one by one, take their colour from `accent` to `color`, and push the others aside. Long lines divide themselves in narrow films. A list gives control: `flow: ['Tap', { gap: 0.2, at: 1 }, { say: 'Mac.', at: 0.6, until: 2 }, '|', 'new line']`. A gap opens room for a picture. `swap: [{ font, at, until }]` shows a word in other letters for a moment. `enter: 'type'` types it with a caret. `behind: true` puts the line behind the drawing.
+
+`i.lines[0](t)` tells `over` and `top` where the line is now: `box`, `words`, `gaps[0].mid`, `caret`.
+
+## More layers of a shot
+
+| | |
+|---|---|
+| `ground` | `{ top, bottom, dots, waves: [{ x, y, at }] }`, soft light with a living pattern; a wave runs through the dots. Or `{ image, from, to, veil, shade, soft }`, a picture that moves slowly |
+| `lens` | `{ from, takes, drift, leave }`, how the whole shot is seen, words included. Or a function of `t, k` |
+| `top(g, i)` | like `over`, but in front of the words: hands and pointers |
+| `cues` | `{ tap: [1.2], pop: [1.3] }`, moments for the score (`film.cues`) |
+
+## Interface parts (also in kit)
+
+`hand`, `cursor` (with a name `label`), `tap` (rings), `press(t, at)`, `pop(t, at)`, `glide([[time, x, y], …], t)` for a hand's path, `handles` (`corners`, `box`, `cross`), `tile`, `chip`, `key`, `toggle`, `slider`, `voice`, `orbit`, `wire`, `laptop`, `picture`, `crop`, `typing`, `chance`. Each is explained in one line in `engine/ui.js`.
+
 ## kit
 
 | | |
@@ -94,7 +113,7 @@ Real screens beat drawn ones. For a real screenshot: `kit.windowed(g, …, (w, h
 
 ## Transitions
 
-`enter: { how, takes, from, at }` on the shot that comes in. `how`: fade, push, cover, wipe, iris, zoom, blur, liquid, spin. `from`: right, left, top, bottom. `at`: the centre for iris, zoom and spin, as shares from the top left. Point it at the thing you are leaving or going to. In a loop the first shot may have one too.
+`enter: { how, takes, from, at }` on the shot that comes in. `how`: fade, push, cover, wipe, iris, zoom, blur, liquid, spin, pixels. `from`: right, left, top, bottom. `at`: the centre for iris, zoom and spin, as shares from the top left. Point it at the thing you are leaving or going to. In a loop the first shot may have one too.
 
 ## Words
 

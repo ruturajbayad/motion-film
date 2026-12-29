@@ -1,1 +1,1 @@
-{"name": "words", "seconds": 10, "bpm": 96, "cuts_per_second": 0.4, "for": "a statement: the words are the picture", "look": "clean"}
+{"name": "words", "seconds": 10, "bpm": 96, "cuts_per_second": 0.4, "for": "a statement: the words are the picture", "look": "clean", "smooth": 0.2, "motion": 0.87, "light": 0.38}

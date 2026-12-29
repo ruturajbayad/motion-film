@@ -1,1 +1,1 @@
-{"name": "product", "seconds": 15, "bpm": 100, "cuts_per_second": 0.2, "for": "an app or website: real screens, a pointer, a camera that glides", "look": "clean"}
+{"name": "product", "seconds": 15, "bpm": 100, "cuts_per_second": 0.2, "for": "an app or website: real screens, a pointer, a camera that glides", "look": "clean", "smooth": 1, "motion": 0.69, "light": 0.67}

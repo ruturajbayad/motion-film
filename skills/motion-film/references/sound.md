@@ -33,15 +33,46 @@ Times are seconds. `band.at('name')` is when that shot begins, `band.beat(n)` is
 - **One key, four chords at most.** Lead each note of a chord to the nearest note of the next.
 - **Things join one at a time.** Every couple of seconds something comes in. That is what "building" means.
 - **Take it away before the end.** One second of near silence makes the last note enormous.
-- **Sound follows picture.** What moves on screen can be heard: a note for each bar of a chart, a click for a click. Quietly.
-- **Air on cuts** should be felt more than noticed: `gain` 0.12 to 0.35, `tone` 500 to 1100. On a transition put it in the middle and make it as long: `band.sweep(s.from + s.enter.takes / 2, { up: 0.4, down: 0.45 })`.
+- **The music carries the film, not the effects.** Words, letters, cards and icons arrive in silence. See "Effects" below.
+- **Air** belongs to two or three big changes of place, not to every cut, and is felt more than noticed: `gain` 0.1 to 0.25, `tone` 500 to 800. On a transition put it in the middle and make it as long: `band.sweep(s.from + s.enter.takes / 2, { up: 0.4, down: 0.45 })`.
+
+## Effects: few and quiet
+
+**Never a sound for every word, every letter or every part of the picture.** People told us this is tiring and sounds like a toy. Write music that would be good with closed eyes; then ask which two to five moments in half a minute deserve a sound at all. Usually: the one press that starts everything, and the arrival of the name.
+
+The engine holds you to it, in every film:
+
+- Whatever a score plays while it walks through `film.cues` counts as an effect. `word`, `type` and `pop` are silent.
+- A tap, a click or a landing is heard at most once in five seconds, at half its written loudness. Air on cuts shares that allowance and is always fitted under the music around it.
+- `band.effects(false)` leaves them all out. `band.effects({ every: 2.5, level: 0.7, silent: ['word', 'type'] })` allows more. **Only when the person asks for it.**
+
+Do not go round it with a `band.hit` at typed-in times for things that appear. `check` counts the effects and says when there are too many.
+
+## Sounds must not collide
+
+People hear it as "the sound collapses": a word's note a hair beside the beat, two basses at once, a loud drum that pushes everything else down. The engine prevents the worst by itself, in every film:
+
+- A sound that starts on one of `film.cues` belongs to the picture and **comes first**. If a beat is within 45 ms it moves onto the beat; the band leaves out its own note next to it when that is the same instrument or a similar height.
+- One low drum and one bass note at a time. The bass bows to the drum, the band bows a little to the picture.
+- A note half a step beside the chord moves to the chord, and old notes that would rub are damped.
+- Deep sounds are levelled apart from the rest.
+
+`{ free: true }` leaves a sound exactly as written, `{ front: true }` puts one first that is not a cue. `check` reports what is still wrong.
+
+That is a net, not an arrangement. Write with room in the first place:
+
+- **Lanes.** Bass and thud below, one chord instrument in the middle, the picture's notes above, a shaker on top. Never two parts in one lane.
+- **Let the tune breathe.** A bar of tune, a bar of rest, rather than notes all the time.
+- **Start on the bar.** A groove that starts at a shot must start on a beat: make shots whole beats long.
+- **Two or three instruments at once, five in the whole film.**
 
 ## What makes it sound cheap (people told us)
 
 - **Hissing build-ups.** A cymbal played backwards, or bright noise that grows, is heard as "seeeee". `check` looks for this. Grow with low strings or a backwards piano chord instead.
 - A bell or chime on the last frame. Use something low.
 - Funky bass and drums under something mysterious or elegant.
-- A different effect on every cut. Choose one family and stay in it.
+- A sound for every word or every thing that appears. The most common complaint of all.
+- A swish on every cut, or a different effect on each.
 - Loud from the first second: then there is nowhere to go.
 
 ## Moods to start from

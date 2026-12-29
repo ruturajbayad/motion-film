@@ -2,8 +2,8 @@
 export default (band) => {
   const at = (n) => band.at(n), b = band.beat(1); band.room(0.7, 0.55);
   // too many notes, literally
-  const all = ['C4', 'D#5', 'G4', 'F#4', 'B4', 'C#5', 'A4', 'D5', 'F4', 'G#4', 'A#4', 'E5']; for (let i = 0; i < 46; i++) { const t = 0.02 + i * 0.022; band.play(['pizz', 'marimba', 'harp'][i % 3], all[(i * 7) % 12], t, { gain: 0.07 + 0.002 * i, len: 0.35, soft: 5200, pan: ((i * 5) % 9) / 9 - 0.45 }); if (i % 3 === 0) band.hit('click', t, { gain: 0.12, soft: 7000, pan: ((i * 2) % 7) / 7 - 0.4 }); }
-  for (let i = 0; i < 13; i++) band.hit('click', 0.52 + i * 0.03, { gain: 0.16, soft: 5000 }); band.play('bass', 'C2', 0.5, { gain: 0.3, len: 1, soft: 1500 }).hit('thud', 0.5, { gain: 0.3, soft: 500, pick: 0 });
+  const all = ['C4', 'D#5', 'G4', 'F#4', 'B4', 'C#5', 'A4', 'D5', 'F4', 'G#4', 'A#4', 'E5']; for (let i = 0; i < 46; i++) { const t = 0.02 + i * 0.022; band.play(['pizz', 'marimba', 'harp'][i % 3], all[(i * 7) % 12], t, { gain: 0.07 + 0.002 * i, len: 0.35, soft: 5200, pan: ((i * 5) % 9) / 9 - 0.45 });  }
+  band.play('bass', 'C2', 0.5, { gain: 0.3, len: 1, soft: 1500 }).hit('thud', 0.5, { gain: 0.3, soft: 500, pick: 0 });
   band.silence(at('breath'), 0.05);
   // one long breath
   const d = at('breath'); band.play('piano', 'D#2', d + 0.02, { gain: 0.3, soft: 1000, len: 4 }).play('piano', 'A#4', d + 0.2, { gain: 0.16, soft: 2200, room: 0.9 }); for (const [i, n, g] of [['cello', 'D#3', 0.11], ['cello', 'A#3', 0.09], ['violin', 'G4', 0.08]]) band.hold(i, n, d + 0.1, at('one') + 0.3, { gain: g, soft: 2400, rise: 0.9, fall: 0.7 });

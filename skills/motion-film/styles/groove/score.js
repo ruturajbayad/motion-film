@@ -15,7 +15,6 @@ export default (band) => {
   groove(drip, name, 1.1); band.tune('bass', 'D2 . F#2 A2 | E2 . G#1 B1', drip, name, { gain: 0.45, soft: 2800, len: 0.5 }).tune('pizz', 'F#5 . D5 A4 | . D5 F#5 . | E5 . B4 G#4 | B4 C#5 D5 E5', drip, name, { step: 0.25, gain: 0.22, soft: 7000, pan: 0.2, len: 0.5 }).tune('marimba', 'D4 . . A3 | . F#4 . . | E4 . . B3 | . G#4 . B4', drip, name, { step: 0.25, gain: 0.19, soft: 5000, pan: -0.3, len: 0.6 });
   band.chord('pizz', ['A3', 'C#4', 'E4', 'A4'], name, { gain: 0.24, len: 1.2, roll: 0.012 }).chord('harp', ['A2', 'E4', 'A4', 'C#5', 'E5'], name, { gain: 0.16, len: 3, roll: 0.03, room: 0.8 }).play('bass', 'A1', name, { gain: 0.5, len: 2.4, soft: 2200 }).hit('thud', name, { gain: 0.55, soft: 900, pick: 0 }).hit('tamb', name, { gain: 0.08, soft: 9000 });
   band.play('marimba', 'E5', name + b, { gain: 0.16, len: 1, pan: 0.2 }).play('marimba', 'C#5', name + b * 1.5, { gain: 0.15, len: 1, pan: -0.2 }).play('marimba', 'A4', name + b * 2, { gain: 0.18, len: 1.6 }).play('bass', 'A1', name + b * 2, { gain: 0.36, len: 1.4, soft: 1800 });
-  // a wooden tap on the quick cuts, air on the big ones
-  for (const [i, n] of ['rain', 'cups', 'leaf', 'steam', 'rings', 'dawn'].entries()) band.hit(i % 2 ? 'claves' : 'log', at(n), { gain: 0.24, soft: 6000, pan: i % 2 ? 0.3 : -0.3 });
-  for (const n of ['sunrise', 'swirl', 'cup', 'drip', 'name']) band.sweep(at(n), { gain: 0.3, tone: 1000, pan: n.length % 2 ? 0.6 : -0.6 });
+  // air on the big changes only. The quick cuts are carried by the drums
+  for (const n of ['cup', 'drip', 'name']) band.sweep(at(n), { gain: 0.3, tone: 1000, pan: n.length % 2 ? 0.6 : -0.6 });
 };
