@@ -14,7 +14,7 @@ export const chance = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.545
 // when each letter of a typed line appears: a person does not type like a clock
 export const typing = (say, at = 0, per = 0.055) => { let t = at; return [...say].map((c, i) => (t += per * (0.55 + 0.9 * chance(i + say.length)) * (c === ' ' ? 1.5 : 1)) - per * 0.5); };
 
-export function flow(g, W, H, spec, shotLength) {
+export function flow(g, W, H, spec, shotLength, after = 0) {
   const o = { at: 0.1, every: 0.16, x: 0.5, y: 0.5, size: 0.1, font: 'sans', color: '#0b0b0f', accent: '#3b74f0', align: 'center', room: 0.86, leading: 1.14, enter: 'rise', per: 0.055, ...spec };
   const unit = Math.min(W, H), face = (font) => FONTS[font] ?? [font, 0];
   const use = (font, px, c = g) => { const [name, track] = face(font); c.font = `${font === 'sans' ? 600 : font === 'wide' ? 900 : 400} ${px}px "${name}"`; c.letterSpacing = `${track * px}px`; c.fontKerning = 'normal'; c.textBaseline = 'alphabetic'; c.textAlign = 'left'; };
@@ -71,7 +71,7 @@ export function flow(g, W, H, spec, shotLength) {
   const facts = { say, from: o.at, readable, until, arrivals: typed ? moments : words.map((w) => w.at), typed, box: [settled.box[0], base(0) - cap, settled.box[2], base(lines.length - 1) - base(0) + cap], ink: [settled.box[0], base(0) - cap, settled.box[2], base(lines.length - 1) - base(0) + cap + deep], spots: settled.words.filter((w) => w.open > 0.5).map((w) => [w.x, w.y - cap, w.w, cap]), shrunk: +(px / asked).toFixed(2), px };
 
   return { facts, now, behind: !!o.behind, tint: () => o.color, draw(g, t) {
-    if (t > until) return; const place = now(t); g.save();
+    if (t > until + (o.until ? 0 : after)) return; const place = now(t);   // it stays while the next shot comes in g.save();
     for (const w of place.words) {
       const p = w.piece, q = (t - p.at) / (o.takes ?? 0.5); if (q <= 0) continue;
       const come = typed ? 1 : ease.out(q, 4), ink = p.color ?? o.color, first = p.accent ?? o.accent, text = typed ? shownPart(p, t) : p.say; if (!text) continue;

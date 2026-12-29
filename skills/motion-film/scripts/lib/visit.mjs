@@ -19,9 +19,12 @@ export const address = (given) => {
 async function arrive(context, url) {
   const page = await context.newPage();
   let reply;
-  try { reply = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 45000 }); } catch (e) { stop(/RESPONSE_CODE_FAILURE/.test(e.message) ? `${url.host} answered with an error and an empty page. Is the address right?` : /NAME_NOT_RESOLVED|CONNECTION_REFUSED/.test(e.message) ? `Nothing answers at ${url.host}. Is the address right?` : `${url.host} did not open: ${e.message.split('\n')[0]}`); }
+  try { reply = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 45000 }); } catch (e) {
+    // browsers word an error page without content in their own ways, so the server itself is asked
+    const code = /NAME_NOT_RESOLVED|CONNECTION_REFUSED/.test(e.message) ? 0 : await context.request.get(url.href, { timeout: 15000 }).then((r) => r.status(), () => 0);
+    stop(code >= 400 || /RESPONSE_CODE_FAILURE/.test(e.message) ? `${url.host} answered with an error${code >= 400 ? ` (${code})` : ''} and an empty page. Is the address right?` : /NAME_NOT_RESOLVED|CONNECTION_REFUSED/.test(e.message) ? `Nothing answers at ${url.host}. Is the address right?` : `${url.host} did not open: ${e.message.split('\n')[0]}`); }
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-  if (reply && !reply.ok() && reply.status() !== 304) stop(`${url.host} answered with error ${reply.status()}. If the page needs a login or keeps robots out, ask the person for screenshots instead.`);
+  if (reply && !reply.ok() && reply.status() !== 304) stop(`${url.host} answered with an error (${reply.status()}). If the page needs a login or keeps robots out, ask the person for screenshots instead.`);
   if (/^(just a moment|attention required|access denied|are you a robot)/i.test(await page.title())) stop(`${url.host} keeps automatic visitors out. Ask the person for screenshots instead.`);
   // walk down the page once, so that pictures which load late and parts which fade in are there
   await page.evaluate(async () => {
